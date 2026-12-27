@@ -3,7 +3,7 @@ import pandas as pd
 
 from playground import make_sample_df
 
-def normalize_price_record(df: pd.DataFrame, fx_rate: float = 45):
+def normalize_price_record(df: pd.DataFrame, fx_rate: float = 45) -> pd.DataFrame:
     """
     Normalize the price record in the given DataFrame.
     Args:
@@ -41,7 +41,7 @@ def normalize_price_record(df: pd.DataFrame, fx_rate: float = 45):
     cleaned_df["is_valid_price"] = cleaned_df["cleaned_price"].notna()
     cleaned_df["fx_rate_used"] = np.where(cleaned_df["currency"] == "USD", fx_rate, 1)
 
-    print(cleaned_df)
+    return cleaned_df
 
 dataframe = make_sample_df()
-normalize_price_record(dataframe)
+cleaned_dataframe = normalize_price_record(dataframe)
