@@ -1,16 +1,39 @@
-import numpy as np
 import pandas as pd
 
-from src.normalizer import normalize_price_record
+from normalizer import normalize_price_record
 
 
 def _sample_df() -> pd.DataFrame:
     df = pd.DataFrame(
         [
-            {"sku_id": "A1", "ts": "2026-12-27 08:00", "raw_price": "1 499 грн", "is_promo": False, "stock_status": "in_stock"},
-            {"sku_id": "A1", "ts": "2026-12-27 10:00", "raw_price": "0", "is_promo": True, "stock_status": "out_of_stock"},
-            {"sku_id": "A1", "ts": "2026-12-27 11:00", "raw_price": "$36.00", "is_promo": True, "stock_status": "in_stock"},
-            {"sku_id": "A1", "ts": "2026-12-27 12:00", "raw_price": "blocked", "is_promo": False, "stock_status": "unknown"},
+            {
+                "sku_id": "A1",
+                "ts": "2026-12-27 08:00",
+                "raw_price": "1 499 грн",
+                "is_promo": False,
+                "stock_status": "in_stock",
+            },
+            {
+                "sku_id": "A1",
+                "ts": "2026-12-27 10:00",
+                "raw_price": "0",
+                "is_promo": True,
+                "stock_status": "out_of_stock",
+            },
+            {
+                "sku_id": "A1",
+                "ts": "2026-12-27 11:00",
+                "raw_price": "$36.00",
+                "is_promo": True,
+                "stock_status": "in_stock",
+            },
+            {
+                "sku_id": "A1",
+                "ts": "2026-12-27 12:00",
+                "raw_price": "blocked",
+                "is_promo": False,
+                "stock_status": "unknown",
+            },
         ]
     )
     df["ts"] = pd.to_datetime(df["ts"])
